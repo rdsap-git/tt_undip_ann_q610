@@ -18,6 +18,7 @@ ifneq ($(GATES),yes)
 # RTL simulation
 SIM_BUILD = sim_build/rtl
 VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
+VERILOG_SOURCES += $(PWD)/tb.v
 COMPILE_ARGS += -DSIM
 
 else
@@ -33,11 +34,12 @@ COMPILE_ARGS += -DUNIT_DELAY=\#1
 VERILOG_SOURCES += $(PDK_ROOT)/$(PDK)/libs.ref/sky130_fd_sc_hd/verilog/primitives.v
 VERILOG_SOURCES += $(PDK_ROOT)/$(PDK)/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
 VERILOG_SOURCES += $(PWD)/gate_level_netlist.v
+VERILOG_SOURCES += $(PWD)/tb.v
 
 endif
 
-# TOPLEVEL harus persis nama top module (lihat top_module di info.yaml)
-TOPLEVEL = tt_um_undip_ann_q610
+# TOPLEVEL = tb (wrapper), BUKAN langsung nama top module -- lihat tb.v
+TOPLEVEL = tb
 
 # Nama file test python (tanpa .py)
 MODULE = test
