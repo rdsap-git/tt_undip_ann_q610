@@ -5,10 +5,8 @@ project:
   discord:      ""
   description:  "Feedforward ANN accelerator (4-5-1 topology, Q6.10 activation, Q4.4 weight) with SPI interface, weight-load separated from input-load, and bring-up modes (heartbeat/loopback/self-test) via a mode-select pin"
   language:     "Verilog"
-  clock_hz:     0   # GANTI: isi frekuensi clock target-mu dalam Hz (mis. 10000000 utk 10MHz), atau 0 kalau belum pasti
-
-  # Satu tile kira-kira 167x108 uM. Nilai di bawah ini PLACEHOLDER --
-  # WAJIB diisi ulang setelah GDS action pertama selesai jalan dan kamu
+  clock_hz:     50000000
+  
   # tahu area sebenarnya. Nilai valid HANYA: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2
   tiles: "2x2"
 
