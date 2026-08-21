@@ -1,56 +1,64 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "ANN UNDIP 4-5-1 Accelerator (SPI + bring-up self-test)" 
+  author:       "Muhammad Ardi Saputro; Dr. Munawar Agus Riyadi"  
+  discord:      ""                     # opsional
+  description:  "Akselerator ANN feedforward 4-5-1 (Q6.10 activation, Q4.4 weight) dengan antarmuka SPI, mode load-weight terpisah dari input, dan mode bring-up (heartbeat/loopback/self-test) lewat pin mode-select"
+  language:     "Verilog"
+  clock_hz:     0   # GANTI: isi frekuensi clock target-mu dalam Hz (mis. 10000000 utk 10MHz), atau 0 kalau belum pasti
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  # Satu tile kira-kira 167x108 uM. Nilai di bawah ini PLACEHOLDER --
+  # WAJIB diisi ulang setelah GDS action pertama selesai jalan dan kamu
+  # tahu area sebenarnya. Nilai valid HANYA: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2
+  # (artinya kelipatan tile yang tersedia terbatas: 1, 2, 4, 6, 8, 12, 16 --
+  # TIDAK ada opsi "3 tile" polos, jadi kalau desainmu >2 tile, target
+  # realistis berikutnya adalah 2x2 = 4 tile, pas di budget maksimalmu).
+  tiles: "2x2"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  # Wajib diawali "tt_um_" dan unik di shuttle -- GANTI "CHANGEME"
+  # dengan username GitHub-mu yang sebenarnya, di file info.yaml INI
+  # dan juga nama file .v top module-nya (rename filenya juga).
+  top_module: "tt_um_undip_ann_q610"
 
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  # Source files, urutan tidak masalah asal semua modul yang di-instantiate ada.
   source_files:
-    - "project.v"
+    - "af.v"
+    - "pe.v"
+    - "ann.v"
+    - "spi_to_axis_deserializer.v"
+    - "axis_to_spi_serializer.v"
+    - "ann_axis_wrapper.v"
+    - "tt_um_undip_ann_q610.v"  
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
-pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  # Pinout -- SUDAH disesuaikan dengan desain revisi 2 kita.
+  pinout:
+    # Inputs
+    ui[0]: "SPI CS_N (active low)"
+    ui[1]: "SPI SCLK"
+    ui[2]: "SPI MOSI"
+    ui[3]: "mode select bit 0"
+    ui[4]: "mode select bit 1 (00=normal,01=heartbeat,10=loopback,11=selftest)"
+    ui[5]: "cadangan / sumber echo mode LOOPBACK"
+    ui[6]: "cadangan / sumber echo mode LOOPBACK"
+    ui[7]: "cadangan / sumber echo mode LOOPBACK"
+    # Outputs
+    uo[0]: "SPI MISO (mode normal) / 0 (mode lain)"
+    uo[1]: "bit15 hasil ANN terakhir (normal) / heartbeat toggle / echo ui[1] (loopback) / self_test_done (selftest)"
+    uo[2]: "bit14 hasil ANN terakhir (normal) / 0 / echo ui[2] (loopback) / self_test_pass (selftest)"
+    uo[3]: "bit13 hasil ANN terakhir (normal) / 0 / echo ui[3] (loopback) / 0 (selftest)"
+    uo[4]: "bit12 hasil ANN terakhir (normal) / 0 / echo ui[4] (loopback) / 0 (selftest)"
+    uo[5]: "bit11 hasil ANN terakhir (normal) / 0 / echo ui[5] (loopback) / 0 (selftest)"
+    uo[6]: "bit10 hasil ANN terakhir (normal) / 0 / echo ui[6] (loopback) / 0 (selftest)"
+    uo[7]: "bit9 hasil ANN terakhir (normal) / 0 / echo ui[7] (loopback) / 0 (selftest)"
+    # Bidirectional pins (semua di-set sbg output, uio_oe=0xFF)
+    uio[0]: "debug: axis_tvalid (deserializer->ann), aktif hanya mode normal"
+    uio[1]: "debug: axis_tready, aktif hanya mode normal"
+    uio[2]: "debug: axis_tlast, aktif hanya mode normal"
+    uio[3]: "debug: m_axis_tvalid (ann->serializer), aktif hanya mode normal"
+    uio[4]: "debug: m_axis_tready, aktif hanya mode normal"
+    uio[5]: "status: weights_loaded (aktif di semua mode, 1 = weight/bias pernah termuat sejak reset)"
+    uio[6]: "cadangan"
+    uio[7]: "cadangan"
 
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
-
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
-
-# Do not change!
+# Jangan diubah!
 yaml_version: 6
