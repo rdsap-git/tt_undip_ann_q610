@@ -5,7 +5,7 @@ project:
   discord:      ""                     # opsional
   description:  "Akselerator ANN feedforward 4-5-1 (Q6.10 activation, Q4.4 weight) dengan antarmuka SPI, mode load-weight terpisah dari input, dan mode bring-up (heartbeat/loopback/self-test) lewat pin mode-select"
   language:     "Verilog"
-  clock_hz:     0   # GANTI: isi frekuensi clock target-mu dalam Hz (mis. 10000000 utk 10MHz), atau 0 kalau belum pasti
+  clock_hz:     50000000   # GANTI: isi frekuensi clock target-mu dalam Hz (mis. 10000000 utk 10MHz), atau 0 kalau belum pasti
 
   # Satu tile kira-kira 167x108 uM. Nilai di bawah ini PLACEHOLDER --
   # WAJIB diisi ulang setelah GDS action pertama selesai jalan dan kamu
