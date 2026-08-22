@@ -58,7 +58,6 @@ docs/
   info.md                       full write-up used to build the shuttle datasheet
 test/
   test.py, Makefile, tb.v       cocotb testbench (RTL + gate-level CI)
-  tb_tt_um_undip_ann_q610.sv    self-checking SystemVerilog testbench (local Vivado/Icarus simulation)
 ```
 
 ## Credits
